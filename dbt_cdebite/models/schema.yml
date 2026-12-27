@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_restaurants
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_couriers
+    columns:
+      - name: courier_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_order_items
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_order_profitability
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_delivery_performance
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_app_events
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_support_tickets
+    columns:
+      - name: ticket_id
+        data_tests:
+          - unique
+          - not_null

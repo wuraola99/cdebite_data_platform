@@ -1,0 +1,59 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+
+# Airflow
+airflow/logs/
+
+# Terraform plans
+*.tfplan
+
+# Python testing and builds
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/.
+
+# Google service account credentials
+secrets/
+
+# Raw and generated data
+data/
+*.parquet
+*.csv
+
+# dbt profiles and local configuration
+.profiles.yml
+profiles.yml
+config/airflow.cfg

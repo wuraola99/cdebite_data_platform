@@ -1,0 +1,8 @@
+psycopg[binary]
+pandas
+pyarrow
+python-dotenv
+boto3
+google-api-python-client
+google-auth
+dbt-databricks==1.13.2

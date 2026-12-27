@@ -1,0 +1,9 @@
+
+boto3
+psycopg[binary]
+pandas
+pyarrow
+google-api-python-client
+google-auth
+python-dotenv
+requests

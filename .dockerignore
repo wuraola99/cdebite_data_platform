@@ -1,0 +1,43 @@
+# Secrets and environment files
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Local data
+data/
+*.parquet
+*.csv
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Git and editor files
+.git/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Airflow logs
+logs/
+airflow/logs/
+
+# dbt generated files
+dbt_cdebite/target/
+dbt_cdebite/dbt_packages/
+dbt_cdebite/logs/
+
+# Terraform local files
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+config/airflow.cfg
