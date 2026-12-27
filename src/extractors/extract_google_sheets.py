@@ -1,13 +1,12 @@
 
-import os
 import logging
+import os
 from pathlib import Path
 
 import pandas as pd
 from dotenv import load_dotenv
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
-
 
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

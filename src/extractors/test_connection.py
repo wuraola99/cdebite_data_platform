@@ -34,36 +34,35 @@ if missing_fields:
 try:
     print("Connecting to Supabase...")
 
-    with psycopg.connect(**db_config) as conn:
-        with conn.cursor() as cur:
+    with psycopg.connect(**db_config) as conn, conn.cursor() as cur:
 
-            cur.execute(
-                """
+        cur.execute(
+            """
                 SELECT table_name
                 FROM information_schema.tables
                 WHERE table_schema = %s
                   AND table_type = 'BASE TABLE'
                 ORDER BY table_name;
                 """,
-                (schema,),
-            )
+            (schema,),
+        )
 
-            tables = cur.fetchall()
+        tables = cur.fetchall()
 
-            print("\nConnection successful!")
-            print(f"Database: {db_config['dbname']}")
-            print(f"Schema: {schema}")
-            print("\nTables found:")
+        print("\nConnection successful!")
+        print(f"Database: {db_config['dbname']}")
+        print(f"Schema: {schema}")
+        print("\nTables found:")
 
-            for table in tables:
-                print(f"- {table[0]}")
+        for table in tables:
+            print(f"- {table[0]}")
 
-            print(f"\nTotal tables found: {len(tables)}")
+        print(f"\nTotal tables found: {len(tables)}")
 
 except psycopg.OperationalError as error:
     print("\nDatabase connection failed.")
     print("Check your host, port, username, password and network.")
     print(f"Error: {error}")
 
-except Exception as error:
-    print(f"\nAn unexpected error occurred: {error}")
+except psycopg.Error as error:
+    print(f"\nA PostgreSQL error occurred: {error}")

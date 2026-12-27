@@ -1,12 +1,11 @@
 
-from pathlib import Path
-from datetime import datetime, timezone
 import hashlib
 import logging
+from datetime import UTC, datetime
+from pathlib import Path
 
 import boto3
 from botocore.exceptions import ClientError
-
 
 # --------------------------------------------------
 # 1. CONFIGURATION
@@ -117,7 +116,7 @@ def upload_files():
             continue
 
         loaded_at = datetime.now(
-            timezone.utc
+            UTC
         ).isoformat()
 
         s3_client.upload_file(

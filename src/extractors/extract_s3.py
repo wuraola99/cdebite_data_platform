@@ -1,8 +1,7 @@
-from pathlib import Path
 import logging
+from pathlib import Path
 
 import boto3
-
 
 # --------------------------------------------------
 # 1. CONFIGURATION

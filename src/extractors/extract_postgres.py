@@ -1,13 +1,12 @@
 
-import os
 import logging
+import os
 from pathlib import Path
 
 import pandas as pd
 import psycopg
 from dotenv import load_dotenv
 from psycopg import sql
-
 
 # --------------------------------------------------
 # 1. PROJECT CONFIGURATION
@@ -88,46 +87,45 @@ def extract_tables():
     logger.info("Source schema: %s", SCHEMA)
 
     try:
-        with psycopg.connect(**DB_CONFIG) as conn:
-            with conn.transaction():
-                conn.execute("SET TRANSACTION READ ONLY")
+        with psycopg.connect(**DB_CONFIG) as conn, conn.transaction():
+            conn.execute("SET TRANSACTION READ ONLY")
 
-                for table in TABLES:
-                    logger.info("Extracting table: %s", table)
+            for table in TABLES:
+                logger.info("Extracting table: %s", table)
 
-                    query = sql.SQL(
-                        "SELECT * FROM {}.{}"
-                    ).format(
-                        sql.Identifier(SCHEMA),
-                        sql.Identifier(table),
-                    )
+                query = sql.SQL(
+                    "SELECT * FROM {}.{}"
+                ).format(
+                    sql.Identifier(SCHEMA),
+                    sql.Identifier(table),
+                )
 
-                    with conn.cursor() as cursor:
-                        cursor.execute(query)
-                        columns = [
-                            column.name
-                            for column in cursor.description
-                        ]
-                        records = cursor.fetchall()
+                with conn.cursor() as cursor:
+                    cursor.execute(query)
+                    columns = [
+                        column.name
+                        for column in cursor.description
+                    ]
+                    records = cursor.fetchall()
 
-                    dataframe = pd.DataFrame(
-                        records,
-                        columns=columns,
-                    )
+                dataframe = pd.DataFrame(
+                    records,
+                    columns=columns,
+                )
 
-                    output_file = OUTPUT_DIR / f"{table}.parquet"
+                output_file = OUTPUT_DIR / f"{table}.parquet"
 
-                    dataframe.to_parquet(
-                        output_file,
-                        engine="pyarrow",
-                        index=False,
-                    )
+                dataframe.to_parquet(
+                    output_file,
+                    engine="pyarrow",
+                    index=False,
+                )
 
-                    logger.info(
-                        "Successfully extracted %s rows from %s",
-                        len(dataframe),
-                        table,
-                    )
+                logger.info(
+                    "Successfully extracted %s rows from %s",
+                    len(dataframe),
+                    table,
+                )
 
         logger.info("PostgreSQL extraction completed successfully")
 

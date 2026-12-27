@@ -1,10 +1,9 @@
 
-from pathlib import Path
 import logging
 import sys
+from pathlib import Path
 
 import pandas as pd
-
 
 # --------------------------------------------------
 # 1. PROJECT CONFIGURATION

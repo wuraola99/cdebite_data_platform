@@ -5,7 +5,6 @@ from pathlib import Path
 import psycopg
 from dotenv import load_dotenv
 
-
 # --------------------------------------------------
 # 1. PROJECT CONFIGURATION
 # --------------------------------------------------
@@ -68,26 +67,24 @@ def inspect_schema():
 
     print(f"\nInspecting schema: {SCHEMA}")
 
-    with psycopg.connect(**DB_CONFIG) as conn:
+    with psycopg.connect(**DB_CONFIG) as conn, conn.cursor() as cursor:
 
-        with conn.cursor() as cursor:
+        cursor.execute(QUERY, (SCHEMA,))
 
-            cursor.execute(QUERY, (SCHEMA,))
+        rows = cursor.fetchall()
 
-            rows = cursor.fetchall()
+        print(f"\nTimestamp columns found: {len(rows)}\n")
 
-            print(f"\nTimestamp columns found: {len(rows)}\n")
+        if not rows:
+            print("No matching timestamp columns found.")
+            return
 
-            if not rows:
-                print("No matching timestamp columns found.")
-                return
-
-            for row in rows:
-                print(
-                    f"Table: {row[0]:<15} "
-                    f"Column: {row[1]:<20} "
-                    f"Type: {row[2]}"
-                )
+        for row in rows:
+            print(
+                f"Table: {row[0]:<15} "
+                f"Column: {row[1]:<20} "
+                f"Type: {row[2]}"
+            )
 
 
 # --------------------------------------------------
